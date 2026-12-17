@@ -509,3 +509,18 @@ function setupScroll() {
 
   addEventListener('load', () => ScrollTrigger.refresh());
 }
+
+// Featured reels: the big button starts one with sound and pauses the others; native controls take over after that.
+{
+  const videos = [...document.querySelectorAll<HTMLVideoElement>('[data-feature]')];
+  for (const video of videos) {
+    const play = video.parentElement?.querySelector<HTMLButtonElement>('[data-feature-play]');
+    if (!play) continue;
+    play.addEventListener('click', () => void video.play());
+    video.addEventListener('play', () => {
+      play.hidden = true;
+      for (const other of videos) if (other !== video) other.pause();
+    });
+    video.addEventListener('ended', () => (play.hidden = false));
+  }
+}

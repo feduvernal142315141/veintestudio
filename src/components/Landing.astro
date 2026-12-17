@@ -12,7 +12,7 @@ interface Props {
 }
 const { lang } = Astro.props;
 const c = lang === 'en' ? en : es;
-const { ui, waDefault, styles, anatomy, includes, plans, extras, steps, faq, nav, sectors, why } = c;
+const { ui, waDefault, featured, styles, anatomy, includes, plans, extras, steps, faq, nav, sectors, why } = c;
 const home = lang === 'en' ? '/en/' : '/';
 const site = 'https://www.veintestudio.com';
 
@@ -197,6 +197,26 @@ const marquee = ui.marquee;
               <p class="lead">{ui.portLead}</p>
             </div>
           </div>
+          {
+            featured.map((r, i) => (
+              <div class={`feature${i % 2 ? ' feature-flip' : ''}`}>
+                <div class="feature-frame">
+                  <video data-feature controls playsinline preload="none" width="720" height="1280" poster={`/reels/${r.id}.jpg`} aria-label={r.aria}>
+                    <source src={`/reels/${r.id}.mp4`} type="video/mp4" />
+                  </video>
+                  <button type="button" class="feature-play" data-feature-play aria-label={`${ui.featPlay}: ${r.aria}`}>
+                    <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor" /></svg>
+                  </button>
+                </div>
+                <div class="feature-copy">
+                  <span class="mono">{r.tag}</span>
+                  <h3 set:html={r.h} />
+                  <p>{r.p}</p>
+                  <a class="btn btn-wa" href={wa(ui.waPlayer)} target="_blank" rel="noopener" data-wa={`reel-${r.id}`}>{ui.featCta}</a>
+                </div>
+              </div>
+            ))
+          }
           <ul class="wall" data-wall>
             {
               styles.map((r) => (

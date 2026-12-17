@@ -144,6 +144,13 @@ export const why = [
 ];
 
 // Interface texts (Spanish). The English ones live in en.ts with the same keys.
+export const featured = [
+  { id: 'veinte-presentacion', tag: 'Reel de presentación · 16 s', h: 'Así se ve <em>un reel nuestro.</em>', p: 'Imagen, voz, música y subtítulos hechos en el estudio, con el mismo proceso que usamos para tu negocio. Actívale el sonido.', aria: 'Reel de presentación de Veinte Studio' },
+  { id: 'darmas-ortodoncia', tag: 'Cliente · Clínica Dental D\'Armas · Ortodoncia', h: 'Hecho para <em>una clínica real.</em>', p: 'Un reel de ortodoncia para Clínica Dental D\'Armas. Publicado con su autorización.', aria: 'Reel de ortodoncia para Clínica Dental D\'Armas' },
+  { id: 'brasa-norte', tag: 'Muestra · Restaurante · 14 s', h: 'Para que <em>dé hambre.</em>', p: 'Reel de muestra para una parrilla, con una marca inventada: su propia tipografía, su propia voz y la oferta a la vista.', aria: 'Reel de muestra para un restaurante de parrilla' },
+  { id: 'nivel-cocinas', tag: 'Muestra · Cocinas y baños · 15 s', h: 'Del mazo <em>a la cocina nueva.</em>', p: 'Reel de muestra para una empresa de remodelación, con una marca inventada: el antes, el después y el plazo en 15 segundos.', aria: 'Reel de muestra para una empresa de cocinas y baños' },
+];
+
 export const ui = {
   tagline: "Tu negocio merece ser visto.",
   description: "Publicidad en video para negocios locales. Reels de 15 a 30 segundos con un gancho que se entiende sin sonido. Precio fijo desde US$280. Cotiza por WhatsApp.",
@@ -178,7 +185,9 @@ export const ui = {
   statement: "El primer segundo decide si te ven. Los otros diecinueve, si te escriben.",
   portL: "Portafolio",
   portH: "Cada negocio, <em>su propia imagen.</em>",
-  portLead: "Así tratamos la imagen en cada sector. Los reels completos de clientes se suman aquí.",
+  portLead: "Mira nuestro reel de presentación y cómo tratamos la imagen en cada sector.",
+  featCta: "Quiero uno así",
+  featPlay: "Reproducir",
   rubL: "Para quién",
   rubH: "Un gancho distinto <em>para cada negocio.</em>",
   rubLead: "Elige el tuyo y te escribimos tres ideas de apertura.",

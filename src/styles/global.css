@@ -1784,3 +1784,94 @@ footer {
     display: none;
   }
 }
+
+/* Featured reel at the top of the portfolio */
+.feature {
+  display: grid;
+  grid-template-columns: minmax(0, 20rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 5vw, 4rem);
+  align-items: center;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+}
+.feature-frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  border-radius: 1.5rem;
+  overflow: hidden;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55);
+}
+.feature-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.feature-play {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  width: 5rem;
+  height: 5rem;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  cursor: pointer;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.5);
+  transition: scale 0.2s ease;
+}
+.feature-play:hover {
+  scale: 1.08;
+}
+.feature-play:focus-visible {
+  outline: 3px solid var(--text);
+  outline-offset: 4px;
+}
+.feature-play[hidden] {
+  display: none;
+}
+.feature-copy {
+  display: grid;
+  gap: 1rem;
+  justify-items: start;
+}
+.feature-copy h3 {
+  font-size: clamp(1.8rem, 4vw, 3rem);
+  line-height: 1.05;
+  margin: 0;
+}
+.feature-copy h3 em {
+  font-style: normal;
+  color: var(--accent);
+}
+.feature-copy p {
+  color: var(--muted);
+  max-width: 34ch;
+  margin: 0;
+}
+@media (max-width: 700px) {
+  .feature {
+    grid-template-columns: 1fr;
+  }
+  .feature-frame {
+    width: min(100%, 19rem);
+    margin-inline: auto;
+  }
+}
+
+@media (min-width: 701px) {
+  .feature-flip {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 20rem);
+  }
+  .feature-flip .feature-frame {
+    order: 2;
+  }
+  .feature-flip .feature-copy {
+    justify-items: end;
+    text-align: right;
+  }
+}

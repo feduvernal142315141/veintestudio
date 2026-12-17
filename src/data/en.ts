@@ -114,6 +114,13 @@ export const why = [
   { k: 'You see it before paying the rest', v: 'Approved script, two rounds of changes and three formats ready to post.' },
 ];
 
+export const featured = [
+  { id: 'veinte-presentacion', tag: 'Intro reel · 16 s · in Spanish', h: 'This is what <em>one of our reels</em> looks like.', p: 'Image, voice, music and captions made in the studio, with the same process we use for your business. Turn the sound on.', aria: 'Veinte Studio intro reel' },
+  { id: 'darmas-ortodoncia', tag: 'Client · Clínica Dental D\'Armas · Orthodontics', h: 'Made for <em>a real clinic.</em>', p: 'An orthodontics reel for Clínica Dental D\'Armas. Shown with their permission. In Spanish.', aria: 'Orthodontics reel for Clínica Dental D\'Armas' },
+  { id: 'brasa-norte', tag: 'Sample · Restaurant · 14 s · in Spanish', h: 'Made to <em>make you hungry.</em>', p: 'A sample reel for a grill restaurant, with a made-up brand: its own typography, its own voice and the offer in plain sight.', aria: 'Sample reel for a grill restaurant' },
+  { id: 'nivel-cocinas', tag: 'Sample · Kitchens & baths · 15 s · in Spanish', h: 'From sledgehammer <em>to new kitchen.</em>', p: 'A sample reel for a remodeling company, with a made-up brand: the before, the after and the timeline in 15 seconds.', aria: 'Sample reel for a kitchen and bath remodeling company' },
+];
+
 export const ui = {
   tagline: "Your business deserves to be seen.",
   description: "Video advertising for local businesses. 15 to 30 second reels with a hook that works without sound. Fixed price from US$280. Get a quote on WhatsApp.",
@@ -148,7 +155,9 @@ export const ui = {
   statement: "The first second decides if they watch. The other nineteen, if they message you.",
   portL: "Work",
   portH: "Every business, <em>its own look.</em>",
-  portLead: "This is how we treat the image in each industry. Full client reels will be added here.",
+  portLead: "Watch our intro reel and how we treat the image in each industry.",
+  featCta: "I want one like this",
+  featPlay: "Play",
   rubL: "Who it’s for",
   rubH: "A different hook <em>for every business.</em>",
   rubLead: "Pick yours and we’ll send you three opening ideas.",
