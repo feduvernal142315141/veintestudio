@@ -1469,7 +1469,7 @@ footer {
 }
 .foot-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 14rem)) minmax(0, 1fr);
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 2rem clamp(2rem, 6vw, 6rem);
 }
 .foot-grid ul {
@@ -1481,7 +1481,7 @@ footer {
   color: var(--muted);
   font-size: 0.9rem;
   max-width: 46ch;
-  justify-self: end;
+  grid-column: 1 / -1;
 }
 .foot-mark {
   font-family: var(--font-display);

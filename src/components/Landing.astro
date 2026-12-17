@@ -6,6 +6,7 @@ import '../styles/global.css';
 import { brand, wa, reels } from '../data/site';
 import * as es from '../data/site';
 import * as en from '../data/en';
+import { topics, topicPath } from '../data/pages';
 
 interface Props {
   lang: 'es' | 'en';
@@ -33,6 +34,7 @@ const jsonLd = {
       description: ui.description,
       slogan: ui.tagline,
       telephone: '+' + brand.whatsapp,
+      priceRange: 'US$280–US$1300',
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Mexico' }, 'Worldwide'],
       knowsLanguage: ['es', 'en'],
       sameAs: Object.values(brand.social),
@@ -519,6 +521,18 @@ const marquee = ui.marquee;
             <li>{ui.paypal}</li>
             <li>{ui.remote}</li>
             <li><a class="link" href={lang === 'en' ? '/' : '/en/'} hreflang={lang === 'en' ? 'es' : 'en'}>{ui.switchLong}</a></li>
+          </ul>
+        </div>
+        <div>
+          <span class="mono muted">{lang === 'en' ? 'Reels by industry' : 'Reels por sector'}</span>
+          <ul>
+            {topics.filter((t) => t.kind === 'sector').map((t) => <li><a class="link" href={topicPath(t, lang)}>{t[lang].nav}</a></li>)}
+          </ul>
+        </div>
+        <div>
+          <span class="mono muted">{lang === 'en' ? 'Guides' : 'Guías'}</span>
+          <ul>
+            {topics.filter((t) => t.kind === 'guide').map((t) => <li><a class="link" href={topicPath(t, lang)}>{t[lang].nav}</a></li>)}
           </ul>
         </div>
         <p class="foot-note">

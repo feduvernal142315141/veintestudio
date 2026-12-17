@@ -1,0 +1,11 @@
+---
+import Topic from '../components/Topic.astro';
+import { topics } from '../data/pages';
+
+export function getStaticPaths() {
+  return topics.map((topic) => ({ params: { slug: topic.es.slug }, props: { topic } }));
+}
+const { topic } = Astro.props;
+---
+
+<Topic topic={topic} lang="es" />

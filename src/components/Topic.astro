@@ -1,0 +1,337 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/global.css';
+import { brand, wa } from '../data/site';
+import * as es from '../data/site';
+import * as en from '../data/en';
+import { topics, topicPath, type Topic } from '../data/pages';
+
+interface Props {
+  topic: Topic;
+  lang: 'es' | 'en';
+}
+const { topic, lang } = Astro.props;
+const c = lang === 'en' ? en : es;
+const t = topic[lang];
+const site = 'https://www.veintestudio.com';
+const home = lang === 'en' ? '/en/' : '/';
+const path = topicPath(topic, lang);
+const url = site + path;
+const L =
+  lang === 'en'
+    ? { home: 'Home', quote: 'Get a quote on WhatsApp', prices: 'See all prices', plansH: 'Fixed prices', processH: 'How it works', faqH: 'Frequently asked questions', moreH: 'More from Veinte Studio', sectors: 'Reels by industry', guides: 'Guides', finalH: 'Tell us what you sell.', finalP: 'We reply with three hooks for your business.', skip: 'Skip to content', sample: 'Sample image generated with artificial intelligence.', crumb: 'Breadcrumb', other: 'Versión en español', online: '100% online studio · United States, Mexico and any country', from: 'from' }
+    : { home: 'Inicio', quote: 'Cotizar por WhatsApp', prices: 'Ver todos los precios', plansH: 'Precios fijos', processH: 'Cómo trabajamos', faqH: 'Preguntas frecuentes', moreH: 'Más de Veinte Studio', sectors: 'Reels por sector', guides: 'Guías', finalH: 'Cuéntanos qué vendes.', finalP: 'Te respondemos con tres ganchos para tu negocio.', skip: 'Saltar al contenido', sample: 'Imagen de muestra generada con inteligencia artificial.', crumb: 'Ruta de navegación', other: 'English version', online: 'Estudio 100 % en línea · Estados Unidos, México y cualquier país', from: 'desde' };
+const plain = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const others = topics.filter((x) => x.key !== topic.key);
+const pricing = topics.find((x) => x.key === 'precio')!;
+const media = topic.reel ? `/reels/${topic.reel}.jpg` : `/reels/${topic.img}.jpg`;
+const logo =
+  '<svg class="brand-sym" viewBox="0 0 100 100" aria-hidden="true"><polygon points="0,10 26,10 50,70 74,10 100,10 64,94 36,94" fill="var(--accent)"/><polygon points="41,5 41,40 64.5,22.5" fill="var(--text)"/></svg><span class="brand-word">veinte studio<b>.</b></span>';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': site + '/#studio',
+      name: brand.name,
+      url: site + '/',
+      logo: site + '/marca/logo.png',
+      image: site + '/marca/og.jpg',
+      telephone: '+' + brand.whatsapp,
+      priceRange: 'US$280–US$1300',
+      areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Mexico' }, 'Worldwide'],
+      knowsLanguage: ['es', 'en'],
+      sameAs: Object.values(brand.social),
+    },
+    {
+      '@type': 'WebPage',
+      '@id': url + '#page',
+      url,
+      name: t.title,
+      description: t.desc,
+      inLanguage: lang,
+      isPartOf: { '@id': site + '/#website' },
+      about: { '@id': url + '#service' },
+      dateModified: '2026-12-17',
+    },
+    {
+      '@type': 'Service',
+      '@id': url + '#service',
+      name: t.nav,
+      serviceType: lang === 'en' ? 'Video advertising production' : 'Producción de video publicitario',
+      description: t.lead,
+      provider: { '@id': site + '/#studio' },
+      areaServed: 'Worldwide',
+      offers: {
+        '@type': 'AggregateOffer',
+        priceCurrency: 'USD',
+        lowPrice: 280,
+        highPrice: 1300,
+        offerCount: c.plans.length + 2,
+        url,
+      },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: brand.name, item: site + home },
+        { '@type': 'ListItem', position: 2, name: t.nav, item: url },
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': url + '#faq',
+      inLanguage: lang,
+      mainEntity: t.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+    },
+    ...(topic.reel
+      ? [
+          {
+            '@type': 'VideoObject',
+            name: topic.alt[lang],
+            description: t.desc,
+            thumbnailUrl: `${site}/reels/${topic.reel}.jpg`,
+            contentUrl: `${site}/reels/${topic.reel}.mp4`,
+            uploadDate: '2026-12-17T00:00:00-05:00',
+            publisher: { '@id': site + '/#studio' },
+          },
+        ]
+      : []),
+  ],
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="dark" />
+    <title>{t.title}</title>
+    <meta name="description" content={t.desc} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />
+    <meta name="theme-color" content="#07080a" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang="es" href={site + topicPath(topic, 'es')} />
+    <link rel="alternate" hreflang="en" href={site + topicPath(topic, 'en')} />
+    <link rel="alternate" hreflang="x-default" href={site + topicPath(topic, 'es')} />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:title" content={t.title} />
+    <meta property="og:description" content={t.desc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={url} />
+    <meta property="og:image" content={site + '/marca/og.jpg'} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={t.title} />
+    <meta name="twitter:description" content={t.desc} />
+    <meta name="twitter:image" content={site + '/marca/og.jpg'} />
+    <link rel="preload" as="image" href={media} fetchpriority="high" />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="tp">
+    <a class="skip" href="#contenido">{L.skip}</a>
+    <header class="tp-top">
+      <div class="wrap">
+        <a class="brand" href={home} aria-label={`${brand.name}, ${L.home}`}><Fragment set:html={logo} /></a>
+        <div class="tp-actions">
+          <nav class="lang mono" aria-label={lang === 'en' ? 'Language' : 'Idioma'}>
+            <a href={topicPath(topic, 'es')} hreflang="es" lang="es" aria-current={lang === 'es' ? 'true' : undefined}>ES</a>
+            <span aria-hidden="true">/</span>
+            <a href={topicPath(topic, 'en')} hreflang="en" lang="en" aria-current={lang === 'en' ? 'true' : undefined}>EN</a>
+          </nav>
+          <a class="btn btn-wa" href={wa(t.wa)} target="_blank" rel="noopener">{c.ui.quote}</a>
+        </div>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <section class="tp-hero">
+        <div class="wrap tp-hero-grid">
+          <div>
+            <nav class="tp-crumb mono" aria-label={L.crumb}>
+              <a href={home}>{L.home}</a> <span aria-hidden="true">/</span> <span aria-current="page">{t.nav}</span>
+            </nav>
+            <p class="mono tp-eyebrow">{t.eyebrow}</p>
+            <h1 set:html={t.h1} />
+            <p class="tp-lead">{t.lead}</p>
+            <div class="tp-cta">
+              <a class="btn btn-wa btn-lg" href={wa(t.wa)} target="_blank" rel="noopener">{L.quote}</a>
+              {topic.key !== 'precio' && <a class="btn btn-line btn-lg" href={topicPath(pricing, lang)}>{L.prices}</a>}
+            </div>
+            <ul class="tp-facts mono">
+              <li>{L.from} US$280</li>
+              <li>{lang === 'en' ? '3 to 5 business days' : '3 a 5 días hábiles'}</li>
+              <li>{lang === 'en' ? 'English or Spanish' : 'Español o inglés'}</li>
+            </ul>
+          </div>
+          <figure class="tp-media">
+            {
+              topic.reel ? (
+                <video controls playsinline preload="none" width="720" height="1280" poster={media} aria-label={topic.alt[lang]}>
+                  <source src={`/reels/${topic.reel}.mp4`} type="video/mp4" />
+                </video>
+              ) : (
+                <img src={media} alt={topic.alt[lang]} width="540" height="960" fetchpriority="high" />
+              )
+            }
+            <figcaption class="mono">{topic.reel ? topic.alt[lang] : L.sample}</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="tp-body">
+        <div class="wrap tp-cols">
+          {
+            t.blocks.map((b) => (
+              <article class="tp-block">
+                <h2>{b.h}</h2>
+                {b.p?.map((p) => <p>{p}</p>)}
+                {b.list && <ul>{b.list.map((i) => <li>{i}</li>)}</ul>}
+              </article>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class="alt tp-sec">
+        <div class="wrap">
+          <h2>{L.plansH}</h2>
+          <div class="tp-plans">
+            {
+              c.plans.map((p) => (
+                <article>
+                  <h3>{p.name}</h3>
+                  <p class="tp-sub">{p.sub}</p>
+                  <p class="tp-price">US${p.price.toLocaleString('en-US')}<small>{p.unit}</small></p>
+                  <ul>{p.features.map((f) => <li>{f}</li>)}</ul>
+                </article>
+              ))
+            }
+          </div>
+          <table class="extras">
+            <tbody>{c.extras.map(([k, v]) => <tr><td>{k}</td><td>{v}</td></tr>)}</tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="tp-sec">
+        <div class="wrap">
+          <h2>{L.processH}</h2>
+          <ol class="tp-steps">
+            {c.steps.map((s) => <li><span class="mono">{s.day}</span><h3>{s.title}</h3><p>{s.text}</p></li>)}
+          </ol>
+        </div>
+      </section>
+
+      <section class="alt tp-sec">
+        <div class="wrap">
+          <h2>{L.faqH}</h2>
+          <div class="faq">
+            {t.faq.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}
+          </div>
+        </div>
+      </section>
+
+      <section class="tp-sec">
+        <div class="wrap">
+          <h2>{L.moreH}</h2>
+          <div class="tp-more">
+            <div>
+              <span class="mono muted">{L.sectors}</span>
+              <ul>{others.filter((x) => x.kind === 'sector').map((x) => <li><a class="link" href={topicPath(x, lang)}>{x[lang].nav}</a></li>)}</ul>
+            </div>
+            <div>
+              <span class="mono muted">{L.guides}</span>
+              <ul>
+                {others.filter((x) => x.kind === 'guide').map((x) => <li><a class="link" href={topicPath(x, lang)}>{x[lang].nav}</a></li>)}
+                <li><a class="link" href={home}>{brand.name} · {L.home}</a></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="tp-final">
+        <div class="wrap">
+          <h2>{L.finalH}</h2>
+          <p>{L.finalP}</p>
+          <a class="btn btn-wa btn-lg" href={wa(t.wa)} target="_blank" rel="noopener">{L.quote}</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="tp-foot">
+      <div class="wrap">
+        <span class="mono muted">© {brand.year} {brand.name} · {L.online}</span>
+        <span class="tp-foot-links">
+          <a class="link" href={brand.social.instagram} target="_blank" rel="me noopener">Instagram</a>
+          <a class="link" href={brand.social.facebook} target="_blank" rel="me noopener">Facebook</a>
+          <a class="link" href={topicPath(topic, lang === 'en' ? 'es' : 'en')} hreflang={lang === 'en' ? 'es' : 'en'}>{L.other}</a>
+        </span>
+      </div>
+    </footer>
+  </body>
+</html>
+
+<style>
+  .tp-top { position: sticky; top: 0; z-index: 50; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+  .tp-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 0.85rem; }
+  .tp-actions { display: flex; align-items: center; gap: 1rem; }
+  .tp-hero { padding-block: clamp(2.5rem, 6vw, 5rem); }
+  .tp-hero-grid { display: grid; gap: clamp(2rem, 5vw, 4.5rem); align-items: center; grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr); }
+  .tp-crumb { color: var(--muted); margin-bottom: 1.5rem; }
+  .tp-crumb a { color: inherit; }
+  .tp-eyebrow { color: var(--accent); margin: 0 0 1rem; }
+  .tp h1 { font: 600 clamp(2.4rem, 5.6vw, 5rem) / 1.02 var(--font-display); letter-spacing: -0.03em; margin: 0 0 1.5rem; text-wrap: balance; }
+  .tp h1 :global(em) { font-style: normal; color: var(--accent); }
+  .tp-lead { font-size: 1.2rem; color: var(--muted); max-width: 40rem; margin: 0 0 2rem; }
+  .tp-cta { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+  .tp-facts { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; list-style: none; padding: 0; margin: 2rem 0 0; color: var(--muted); }
+  .tp-facts li::before { content: '· '; color: var(--accent); }
+  .tp-media { margin: 0; }
+  .tp-media video, .tp-media img { width: 100%; aspect-ratio: 9 / 16; object-fit: cover; border-radius: var(--radius); border: 1px solid var(--line); background: var(--bg-2); }
+  .tp-media figcaption { color: var(--muted); margin-top: 0.75rem; font-size: 0.72rem; }
+  .tp-sec, .tp-body { padding-block: clamp(3rem, 7vw, 6rem); }
+  .tp-body { border-top: 1px solid var(--line); }
+  .tp h2 { font: 600 clamp(1.7rem, 3vw, 2.6rem) / 1.08 var(--font-display); letter-spacing: -0.02em; margin: 0 0 1.5rem; text-wrap: balance; }
+  .tp-cols { display: grid; gap: clamp(2rem, 4vw, 3.5rem) clamp(2rem, 5vw, 5rem); grid-template-columns: repeat(auto-fit, minmax(min(100%, 24rem), 1fr)); }
+  .tp-block h2 { font-size: clamp(1.4rem, 2vw, 1.8rem); margin-bottom: 1rem; }
+  .tp-block p, .tp-block li { color: var(--muted); }
+  .tp-block ul { list-style: disc; padding-left: 1.1rem; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+  .tp-block li::marker { color: var(--accent); }
+  .tp-plans { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); margin-bottom: 2rem; }
+  .tp-plans article { border: 1px solid var(--line); border-radius: var(--radius); padding: 1.5rem; background: var(--bg); }
+  .tp-plans h3 { font: 600 1.25rem var(--font-display); margin: 0; }
+  .tp-sub { color: var(--muted); margin: 0.25rem 0 1rem; font-size: 0.95rem; }
+  .tp-price { font: 600 2.4rem / 1 var(--font-display); margin: 0 0 1rem; }
+  .tp-price small { font-size: 1rem; color: var(--muted); margin-left: 0.4rem; }
+  .tp-plans ul { list-style: disc; padding-left: 1.1rem; margin: 0; color: var(--muted); display: grid; gap: 0.35rem; }
+  .tp-steps { list-style: none; padding: 0; margin: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); }
+  .tp-steps li { border-top: 1px solid var(--line); padding-top: 1rem; }
+  .tp-steps .mono { color: var(--accent); }
+  .tp-steps h3 { font: 600 1.15rem var(--font-display); margin: 0.5rem 0 0.4rem; }
+  .tp-steps p { color: var(--muted); margin: 0; font-size: 0.97rem; }
+  .tp-more { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); }
+  .tp-more ul { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.45rem; }
+  .tp-final { padding-block: clamp(4rem, 9vw, 8rem); border-top: 1px solid var(--line); text-align: center; }
+  .tp-final h2 { font-size: clamp(2.2rem, 6vw, 5rem); margin-bottom: 0.75rem; }
+  .tp-final p { color: var(--muted); margin: 0 0 2rem; }
+  .tp-foot { border-top: 1px solid var(--line); padding-block: 2rem; }
+  .tp-foot .wrap { display: flex; flex-wrap: wrap; gap: 1rem 2rem; justify-content: space-between; }
+  .tp-foot-links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
+  @media (max-width: 52rem) {
+    .tp-hero-grid { grid-template-columns: 1fr; }
+    .tp-media { max-width: 20rem; }
+    .tp-top .lang { display: none; }
+  }
+</style>
