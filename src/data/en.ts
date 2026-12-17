@@ -189,7 +189,7 @@ export const ui = {
   finalNote: "We reply the same business day.<br />Quotes are free.",
   contact: "Contact",
   paypal: "Payments via PayPal",
-  remote: "Remote studio · serving Florida",
+  remote: "100% online studio · United States, Mexico and any country",
   switchLong: "Versión en español",
   footNote: "Sample images are for demonstration and were generated with artificial intelligence.",
   backTop: "Back to top",

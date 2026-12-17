@@ -12,7 +12,7 @@ export const brand = {
     facebook: 'https://www.facebook.com/veintestudio.reels',
     instagram: 'https://www.instagram.com/veintestudio.reels/',
   },
-  year: 2027,
+  year: 2026,
 };
 
 export const wa = (text: string) =>
@@ -223,7 +223,7 @@ export const ui = {
   finalNote: "Respondemos el mismo día hábil.<br />Cotizar no cuesta.",
   contact: "Contacto",
   paypal: "Pagos por PayPal",
-  remote: "Estudio remoto · atendemos Florida",
+  remote: "Estudio 100 % en línea · Estados Unidos, México y cualquier país",
   switchLong: "English version",
   footNote: "Las imágenes de muestra son de demostración y fueron generadas con inteligencia artificial.",
   backTop: "Volver arriba",

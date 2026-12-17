@@ -33,7 +33,7 @@ const jsonLd = {
       description: ui.description,
       slogan: ui.tagline,
       telephone: '+' + brand.whatsapp,
-      areaServed: { '@type': 'State', name: 'Florida' },
+      areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Mexico' }, 'Worldwide'],
       knowsLanguage: ['es', 'en'],
       sameAs: Object.values(brand.social),
     },
