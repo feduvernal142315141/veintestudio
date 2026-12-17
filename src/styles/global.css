@@ -1754,3 +1754,33 @@ footer {
     line-height: 1.45;
   }
 }
+
+/* Language switch */
+.lang {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+.lang a {
+  display: inline-grid;
+  place-items: center;
+  min-width: 32px;
+  min-height: 44px;
+  color: var(--muted);
+  text-decoration: none;
+}
+.lang a:hover {
+  color: var(--text);
+}
+.lang a[aria-current='true'] {
+  color: var(--accent);
+}
+/* Phones: the header keeps logo, language switch and menu; the quote button lives in the hero. */
+@media (max-width: 560px) {
+  .top .btn-wa {
+    display: none;
+  }
+}
