@@ -8,6 +8,10 @@ export const brand = {
   taglineEn: 'Your business deserves to be seen.',
   // Digits only, with country code.
   whatsapp: '50587564277',
+  social: {
+    facebook: 'https://www.facebook.com/veintestudio.reels',
+    instagram: 'https://www.instagram.com/veintestudio.reels/',
+  },
   year: 2027,
 };
 
@@ -153,6 +157,9 @@ export const featured = [
 
 export const ui = {
   tagline: "Tu negocio merece ser visto.",
+  seoTitle: "Reels publicitarios para negocios locales · Veinte Studio",
+  ogAlt: "Veinte Studio: tu negocio merece ser visto.",
+  follow: "Síguenos",
   description: "Publicidad en video para negocios locales. Reels de 15 a 30 segundos con un gancho que se entiende sin sonido. Precio fijo desde US$280. Cotiza por WhatsApp.",
   marquee: ["Restaurantes", "Dental", "Bienes raíces", "Productos", "Belleza", "Remodelación", "Techos", "Impuestos"],
   skip: "Saltar al contenido",

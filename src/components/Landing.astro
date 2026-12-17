@@ -16,7 +16,45 @@ const { ui, waDefault, featured, styles, anatomy, includes, plans, extras, steps
 const home = lang === 'en' ? '/en/' : '/';
 const site = 'https://www.veintestudio.com';
 
-const title = `${brand.name} · ${ui.tagline}`;
+const title = ui.seoTitle;
+const plain = (s: string) => s.replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+const ogImage = site + '/marca/og.jpg';
+// Structured data: the studio, its FAQ and the featured reels.
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      '@id': site + '/#studio',
+      name: brand.name,
+      url: site + home,
+      logo: site + '/marca/logo.png',
+      image: ogImage,
+      description: ui.description,
+      slogan: ui.tagline,
+      telephone: '+' + brand.whatsapp,
+      areaServed: { '@type': 'State', name: 'Florida' },
+      knowsLanguage: ['es', 'en'],
+      sameAs: Object.values(brand.social),
+    },
+    { '@type': 'WebSite', '@id': site + '/#website', url: site + '/', name: brand.name, inLanguage: lang, publisher: { '@id': site + '/#studio' } },
+    {
+      '@type': 'FAQPage',
+      '@id': site + home + '#faq',
+      inLanguage: lang,
+      mainEntity: faq.map(([q, a]) => ({ '@type': 'Question', name: plain(q), acceptedAnswer: { '@type': 'Answer', text: plain(a) } })),
+    },
+    ...featured.map((r) => ({
+      '@type': 'VideoObject',
+      name: plain(r.aria),
+      description: plain(r.p),
+      thumbnailUrl: `${site}/reels/${r.id}.jpg`,
+      contentUrl: `${site}/reels/${r.id}.mp4`,
+      uploadDate: '2026-12-17T00:00:00-05:00',
+      publisher: { '@id': site + '/#studio' },
+    })),
+  ],
+};
 const description = ui.description;
 // Veinte Studio logo: V + play symbol and the lowercase wordmark that ends in the accent full stop.
 const logo =
@@ -35,18 +73,33 @@ const marquee = ui.marquee;
     <meta name="color-scheme" content="dark" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />
+    <meta name="theme-color" content="#07080a" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    <meta property="og:image" content="https://www.veintestudio.com/marca/og.jpg" />
+    <meta property="og:site_name" content={brand.name} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={ui.ogAlt} />
     <meta property="og:url" content={site + home} />
     <meta property="og:locale" content={lang === 'en' ? 'en_US' : 'es_US'} />
+    <meta property="og:locale:alternate" content={lang === 'en' ? 'es_US' : 'en_US'} />
     <link rel="alternate" hreflang="es" href={site + '/'} />
     <link rel="alternate" hreflang="en" href={site + '/en/'} />
     <link rel="alternate" hreflang="x-default" href={site + '/'} />
     <link rel="canonical" href={site + home} />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta name="twitter:image:alt" content={ui.ogAlt} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
     <link rel="preload" as="image" href={`/reels/${styles[0].img}.jpg`} fetchpriority="high" />
     <script is:inline>
       // Decide before first paint whether the one-second opening runs (motion allowed, once per session).
@@ -461,6 +514,8 @@ const marquee = ui.marquee;
           <span class="mono muted">{ui.contact}</span>
           <ul>
             <li><a class="link" href={wa(waDefault)} target="_blank" rel="noopener" data-wa="pie">WhatsApp</a></li>
+            <li><a class="link" href={brand.social.instagram} target="_blank" rel="me noopener">Instagram</a></li>
+            <li><a class="link" href={brand.social.facebook} target="_blank" rel="me noopener">Facebook</a></li>
             <li>{ui.paypal}</li>
             <li>{ui.remote}</li>
             <li><a class="link" href={lang === 'en' ? '/' : '/en/'} hreflang={lang === 'en' ? 'es' : 'en'}>{ui.switchLong}</a></li>

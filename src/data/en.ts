@@ -123,6 +123,9 @@ export const featured = [
 
 export const ui = {
   tagline: "Your business deserves to be seen.",
+  seoTitle: "Ad reels for local businesses · Veinte Studio",
+  ogAlt: "Veinte Studio: your business deserves to be seen.",
+  follow: "Follow us",
   description: "Video advertising for local businesses. 15 to 30 second reels with a hook that works without sound. Fixed price from US$280. Get a quote on WhatsApp.",
   marquee: ["Restaurants", "Dental", "Real estate", "Products", "Beauty", "Remodeling", "Roofing", "Tax services"],
   skip: "Skip to content",
