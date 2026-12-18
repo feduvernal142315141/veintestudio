@@ -1875,3 +1875,13 @@ footer {
     text-align: right;
   }
 }
+
+/* Narrow phones: keep the wordmark on one line; the language switch stays in the menu and footer. */
+.brand-word {
+  white-space: nowrap;
+}
+@media (max-width: 480px) {
+  .top .lang {
+    display: none;
+  }
+}
