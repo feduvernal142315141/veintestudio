@@ -73,6 +73,17 @@ const marquee = ui.marquee;
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="dark" />
+    <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=GTM-TCBPTNMZ"></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      // Count clicks on any WhatsApp button, with the button's position when it has one.
+      document.addEventListener('click', (e) => {
+        const a = e.target instanceof Element ? e.target.closest('a[href*="wa.me"]') : null;
+        if (a) gtag('event', 'whatsapp_click', { button: a.getAttribute('data-wa') || 'page', page_path: location.pathname });
+      });
+    </script>
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="robots" content="index, follow, max-image-preview:large, max-video-preview:-1, max-snippet:-1" />
