@@ -153,6 +153,7 @@ export const featured = [
   { id: 'darmas-ortodoncia', tag: 'Cliente · Clínica Dental D\'Armas · Ortodoncia', h: 'Hecho para <em>una clínica real.</em>', p: 'Un reel de ortodoncia para Clínica Dental D\'Armas. Publicado con su autorización.', aria: 'Reel de ortodoncia para Clínica Dental D\'Armas' },
   { id: 'brasa-norte', tag: 'Muestra · Restaurante · 14 s', h: 'Para que <em>dé hambre.</em>', p: 'Reel de muestra para una parrilla, con una marca inventada: su propia tipografía, su propia voz y la oferta a la vista.', aria: 'Reel de muestra para un restaurante de parrilla' },
   { id: 'nivel-cocinas', tag: 'Muestra · Cocinas y baños · 15 s', h: 'Del mazo <em>a la cocina nueva.</em>', p: 'Reel de muestra para una empresa de remodelación, con una marca inventada: el antes, el después y el plazo en 15 segundos.', aria: 'Reel de muestra para una empresa de cocinas y baños' },
+  { id: 'salon-alba', tag: 'Muestra · Salón de belleza · 12 s', h: 'El resultado, <em>de un vistazo.</em>', p: 'Reel de muestra para un salón de belleza, con una marca inventada: el cambio, el precio y cómo agendar en 12 segundos.', aria: 'Reel de muestra para un salón de belleza' },
 ];
 
 export const ui = {

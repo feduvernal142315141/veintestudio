@@ -156,8 +156,9 @@ export const topics: Topic[] = [
   {
     key: 'belleza',
     kind: 'sector',
+    reel: 'salon-alba',
     img: 's5',
-    alt: { es: 'Melena castaña con ondas en un salón', en: 'Wavy brown hair in a salon' },
+    alt: { es: 'Reel de muestra para un salón de belleza, con una marca inventada', en: 'Sample reel for a beauty salon, with a made-up brand (in Spanish)' },
     es: {
       slug: 'reels-para-salones-de-belleza',
       nav: 'Reels para salones de belleza',

@@ -119,6 +119,7 @@ export const featured = [
   { id: 'darmas-ortodoncia', tag: 'Client · Clínica Dental D\'Armas · Orthodontics', h: 'Made for <em>a real clinic.</em>', p: 'An orthodontics reel for Clínica Dental D\'Armas. Shown with their permission. In Spanish.', aria: 'Orthodontics reel for Clínica Dental D\'Armas' },
   { id: 'brasa-norte', tag: 'Sample · Restaurant · 14 s · in Spanish', h: 'Made to <em>make you hungry.</em>', p: 'A sample reel for a grill restaurant, with a made-up brand: its own typography, its own voice and the offer in plain sight.', aria: 'Sample reel for a grill restaurant' },
   { id: 'nivel-cocinas', tag: 'Sample · Kitchens & baths · 15 s · in Spanish', h: 'From sledgehammer <em>to new kitchen.</em>', p: 'A sample reel for a remodeling company, with a made-up brand: the before, the after and the timeline in 15 seconds.', aria: 'Sample reel for a kitchen and bath remodeling company' },
+  { id: 'salon-alba', tag: 'Sample · Beauty salon · 12 s · in Spanish', h: 'The result, <em>at a glance.</em>', p: 'A sample reel for a beauty salon, with a made-up brand: the change, the price and how to book in 12 seconds.', aria: 'Sample reel for a beauty salon' },
 ];
 
 export const ui = {
