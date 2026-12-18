@@ -96,7 +96,8 @@ export const plans = [
 ];
 
 export const extras = [
-  ['Reel de hasta 15 segundos', 'US$280'],
+  ['Reel con tus propias fotos y videos, de 12 a 15 segundos', 'US$90–120'],
+  ['Reel de hasta 15 segundos, producido por nosotros', 'US$280'],
   ['Reel de 30 segundos', 'US$520'],
   ['Versión en otro idioma (voz y subtítulos)', 'US$120'],
   ['Ronda de cambios adicional', 'US$90'],
@@ -112,6 +113,7 @@ export const steps = [
 ];
 
 export const faq = [
+  ['¿Por qué hay reels de US$90 y de US$280?', 'El precio depende de la producción. Si el reel se arma con tus propias fotos y videos, cuesta entre US$90 y US$120: nosotros ponemos el guion, los textos, la voz, la música y el montaje. Si creamos nosotros las imágenes, con tomas animadas o 3D, el precio empieza en US$280.'],
   ['¿Tengo que grabar algo?', 'No. Solo necesitamos tu logo, tus colores y fotos de tu producto o de tu trabajo. Si tienes videos propios, también los podemos usar.'],
   ['¿Usan inteligencia artificial?', 'Sí. Algunas imágenes, tomas y voces se crean con inteligencia artificial y se combinan con animación 3D y edición. Al publicar, recomendamos marcar el contenido como generado con inteligencia artificial donde la plataforma lo pida.'],
   ['¿Puedo usar el reel en anuncios pagados?', 'Sí. La licencia cubre tus redes, tu sitio web y tus anuncios pagados, sin límite de tiempo.'],
@@ -161,7 +163,7 @@ export const ui = {
   seoTitle: "Reels publicitarios para negocios locales · Veinte Studio",
   ogAlt: "Veinte Studio: tu negocio merece ser visto.",
   follow: "Síguenos",
-  description: "Publicidad en video para negocios locales. Reels de 15 a 30 segundos con un gancho que se entiende sin sonido. Precio fijo desde US$280. Cotiza por WhatsApp.",
+  description: "Publicidad en video para negocios locales. Reels de 15 a 30 segundos con un gancho que se entiende sin sonido. Desde US$90 con tus propias fotos y desde US$280 producido por nosotros. Cotiza por WhatsApp.",
   marquee: ["Restaurantes", "Dental", "Bienes raíces", "Productos", "Belleza", "Remodelación", "Techos", "Impuestos"],
   skip: "Saltar al contenido",
   curtainA: "Tu anuncio tiene",
@@ -175,15 +177,15 @@ export const ui = {
   sections: "Secciones",
   menuNote: "Reels de 15 a 30 s · español e inglés",
   quoteWa: "Cotizar por WhatsApp",
-  menuFoot: "Desde US$280 · 3 a 5 días hábiles",
+  menuFoot: "Desde US$90 con tus fotos · 3 a 5 días hábiles",
   heroBar: "Publicidad en video para negocios",
   replay: "Repetir entrada",
   h1: "<span class=\"l\">Tu negocio</span> <span class=\"l\">merece ser</span> <span class=\"l\"><em>visto.</em></span>",
   heroLead: "Publicidad en video para negocios locales. Reels de 15 a 30 segundos para Instagram, Facebook y TikTok, con un gancho que se entiende sin sonido.",
   seeWork: "Ver portafolio",
   taglineOther: "Your business deserves to be seen.",
-  f1a: "Desde US$280",
-  f1b: "Precio fijo, sin sorpresas",
+  f1a: "Desde US$90",
+  f1b: "Con tus propias fotos · desde US$280 si lo producimos todo",
   f2a: "3–5 días",
   f2b: "Hábiles, desde que recibimos tus materiales",
   f3a: "3 formatos",

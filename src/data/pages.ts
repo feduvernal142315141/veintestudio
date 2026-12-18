@@ -433,14 +433,14 @@ export const topics: Topic[] = [
       slug: 'precio-reel-publicitario',
       nav: 'Cuánto cuesta un reel publicitario',
       title: 'Cuánto cuesta un reel publicitario: precios 2026 · Veinte Studio',
-      desc: 'Precios fijos de un reel publicitario: US$280 hasta 15 segundos, US$350 por 20 segundos, US$520 por 30 segundos y US$1.300 el pack mensual de 4 reels.',
+      desc: 'Precios de un reel publicitario: de US$90 a US$120 con tus propias fotos, US$280 hasta 15 segundos producido por nosotros, US$350 por 20 segundos, US$520 por 30 segundos y US$1.300 el pack mensual de 4 reels.',
       eyebrow: 'Precios',
       h1: 'Cuánto cuesta <em>un reel publicitario.</em>',
-      lead: 'En Veinte Studio un reel publicitario cuesta entre US$280 y US$520 según su duración, con precio fijo y sin costos ocultos. El pack mensual de 4 reels cuesta US$1.300.',
+      lead: 'En Veinte Studio el precio de un reel depende de la producción. Con tus propias fotos y videos cuesta entre US$90 y US$120. Si creamos nosotros las imágenes, cuesta entre US$280 y US$520 según su duración. Precio fijo y sin costos ocultos. El pack mensual de 4 reels cuesta US$1.300.',
       blocks: [
         {
           h: 'Precios por duración',
-          list: ['Reel de hasta 15 segundos: US$280.', 'Reel de 20 segundos: US$350.', 'Reel de 20 segundos con cortes de 15 y 6 segundos para anuncios: US$480.', 'Reel de 30 segundos: US$520.', 'Pack mensual de 4 reels de 20 segundos: US$1.300, es decir, US$325 por reel.'],
+          list: ['Reel de 12 a 15 segundos con tus propias fotos y videos: de US$90 a US$120.', 'Reel de hasta 15 segundos producido por nosotros: US$280.', 'Reel de 20 segundos: US$350.', 'Reel de 20 segundos con cortes de 15 y 6 segundos para anuncios: US$480.', 'Reel de 30 segundos: US$520.', 'Pack mensual de 4 reels de 20 segundos: US$1.300, es decir, US$325 por reel.'],
         },
         {
           h: 'Qué incluye el precio',
@@ -456,7 +456,8 @@ export const topics: Topic[] = [
         },
       ],
       faq: [
-        ['¿Cuál es el reel más barato?', 'El reel de hasta 15 segundos, por US$280.'],
+        ['¿Cuál es el reel más barato?', 'El reel hecho con tus propias fotos y videos: entre US$90 y US$120. Incluye guion, textos, voz, música y montaje.'],
+        ['¿Por qué baja el precio si pongo mis fotos?', 'Porque lo que más cuesta de un reel es crear las imágenes. Si ya tienes fotos o videos de tu trabajo, esa parte no se cobra.'],
         ['¿Hay que pagar todo por adelantado?', 'No. Se paga el 50 % al aprobar la propuesta y el 50 % al recibir el reel final, por PayPal.'],
         ['¿El precio incluye la música y la voz?', 'Sí. Incluye voz profesional, música con licencia comercial, efectos y subtítulos.'],
         ['¿Cobran aparte por usarlo en anuncios?', 'No. La licencia ya cubre anuncios pagados, sin límite de tiempo.'],
@@ -467,14 +468,14 @@ export const topics: Topic[] = [
       slug: 'ad-reel-pricing',
       nav: 'How much an ad reel costs',
       title: 'How much does an ad reel cost? 2026 prices · Veinte Studio',
-      desc: 'Fixed prices for an ad reel: US$280 up to 15 seconds, US$350 for 20 seconds, US$520 for 30 seconds and US$1,300 for the monthly pack of 4 reels.',
+      desc: 'Ad reel prices: US$90 to US$120 with your own photos, US$280 up to 15 seconds produced by us, US$350 for 20 seconds, US$520 for 30 seconds and US$1,300 for the monthly pack of 4 reels.',
       eyebrow: 'Pricing',
       h1: 'How much <em>an ad reel costs.</em>',
-      lead: 'At Veinte Studio an ad reel costs between US$280 and US$520 depending on its length, at a fixed price with no hidden costs. The monthly pack of 4 reels costs US$1,300.',
+      lead: 'At Veinte Studio the price of a reel depends on the production. With your own photos and videos it costs between US$90 and US$120. If we create the images, it costs between US$280 and US$520 depending on its length. Fixed price, no hidden costs. The monthly pack of 4 reels costs US$1,300.',
       blocks: [
         {
           h: 'Prices by length',
-          list: ['Reel of up to 15 seconds: US$280.', '20-second reel: US$350.', '20-second reel with 15 and 6 second cuts for ads: US$480.', '30-second reel: US$520.', 'Monthly pack of four 20-second reels: US$1,300, which is US$325 per reel.'],
+          list: ['12 to 15 second reel with your own photos and videos: US$90 to US$120.', 'Reel of up to 15 seconds produced by us: US$280.', '20-second reel: US$350.', '20-second reel with 15 and 6 second cuts for ads: US$480.', '30-second reel: US$520.', 'Monthly pack of four 20-second reels: US$1,300, which is US$325 per reel.'],
         },
         {
           h: 'What the price includes',
@@ -490,7 +491,8 @@ export const topics: Topic[] = [
         },
       ],
       faq: [
-        ['What is the cheapest reel?', 'The reel of up to 15 seconds, at US$280.'],
+        ['What is the cheapest reel?', 'The reel made with your own photos and videos: between US$90 and US$120. It includes script, on-screen text, voice, music and editing.'],
+        ['Why is it cheaper if I provide my photos?', 'Because the most expensive part of a reel is creating the images. If you already have photos or videos of your work, that part is not charged.'],
         ['Do I have to pay everything up front?', 'No. You pay 50% on approving the proposal and 50% on receiving the final reel, via PayPal.'],
         ['Does the price include music and voice?', 'Yes. It includes a professional voice, commercially licensed music, sound effects and captions.'],
         ['Do you charge extra for using it in ads?', 'No. The licence already covers paid ads, with no time limit.'],

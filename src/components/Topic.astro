@@ -41,7 +41,7 @@ const jsonLd = {
       logo: site + '/marca/logo.png',
       image: site + '/marca/og.jpg',
       telephone: '+' + brand.whatsapp,
-      priceRange: 'US$280–US$1300',
+      priceRange: 'US$90–US$1300',
       areaServed: [{ '@type': 'Country', name: 'United States' }, { '@type': 'Country', name: 'Mexico' }, 'Worldwide'],
       knowsLanguage: ['es', 'en'],
       sameAs: Object.values(brand.social),
@@ -68,7 +68,7 @@ const jsonLd = {
       offers: {
         '@type': 'AggregateOffer',
         priceCurrency: 'USD',
-        lowPrice: 280,
+        lowPrice: 90,
         highPrice: 1300,
         offerCount: c.plans.length + 2,
         url,
@@ -180,7 +180,7 @@ const jsonLd = {
               {topic.key !== 'precio' && <a class="btn btn-line btn-lg" href={topicPath(pricing, lang)}>{L.prices}</a>}
             </div>
             <ul class="tp-facts mono">
-              <li>{L.from} US$280</li>
+              <li>{L.from} US$90 {lang === 'en' ? 'with your own photos' : 'con tus propias fotos'}</li>
               <li>{lang === 'en' ? '3 to 5 business days' : '3 a 5 días hábiles'}</li>
               <li>{lang === 'en' ? 'English or Spanish' : 'Español o inglés'}</li>
             </ul>

@@ -64,7 +64,8 @@ export const plans = [
 ];
 
 export const extras = [
-  ['Reel up to 15 seconds', 'US$280'],
+  ['Reel made with your own photos and videos, 12 to 15 seconds', 'US$90–120'],
+  ['Reel up to 15 seconds, produced by us', 'US$280'],
   ['30-second reel', 'US$520'],
   ['Version in another language (voice and captions)', 'US$120'],
   ['Extra round of changes', 'US$90'],
@@ -80,6 +81,7 @@ export const steps = [
 ];
 
 export const faq = [
+  ['Why are there reels at US$90 and at US$280?', 'The price depends on the production. If the reel is built from your own photos and videos, it costs between US$90 and US$120: we provide the script, on-screen text, voice, music and editing. If we create the images ourselves, with animated or 3D shots, the price starts at US$280.'],
   ['Do I have to film anything?', 'No. We only need your logo, your colors and photos of your product or your work. If you have your own videos, we can use them too.'],
   ['Do you use artificial intelligence?', 'Yes. Some images, shots and voices are created with artificial intelligence and combined with 3D animation and editing. When you post, we recommend labeling the content as AI-generated wherever the platform asks for it.'],
   ['Can I use the reel in paid ads?', 'Yes. The license covers your social media, your website and your paid ads, with no time limit.'],
@@ -127,7 +129,7 @@ export const ui = {
   seoTitle: "Ad reels for local businesses · Veinte Studio",
   ogAlt: "Veinte Studio: your business deserves to be seen.",
   follow: "Follow us",
-  description: "Video advertising for local businesses. 15 to 30 second reels with a hook that works without sound. Fixed price from US$280. Get a quote on WhatsApp.",
+  description: "Video advertising for local businesses. 15 to 30 second reels with a hook that works without sound. From US$90 with your own photos and from US$280 produced by us. Get a quote on WhatsApp.",
   marquee: ["Restaurants", "Dental", "Real estate", "Products", "Beauty", "Remodeling", "Roofing", "Tax services"],
   skip: "Skip to content",
   curtainA: "Your ad has",
@@ -141,15 +143,15 @@ export const ui = {
   sections: "Sections",
   menuNote: "15 to 30 s reels · English and Spanish",
   quoteWa: "Get a quote on WhatsApp",
-  menuFoot: "From US$280 · 3 to 5 business days",
+  menuFoot: "From US$90 with your photos · 3 to 5 business days",
   heroBar: "Video advertising for businesses",
   replay: "Replay intro",
   h1: "<span class=\"l\">Your business</span> <span class=\"l\">deserves to</span> <span class=\"l\"><em>be seen.</em></span>",
   heroLead: "Video advertising for local businesses. 15 to 30 second reels for Instagram, Facebook and TikTok, with a hook that works without sound.",
   seeWork: "See our work",
   taglineOther: "Tu negocio merece ser visto.",
-  f1a: "From US$280",
-  f1b: "Fixed price, no surprises",
+  f1a: "From US$90",
+  f1b: "With your own photos · from US$280 if we produce it all",
   f2a: "3–5 days",
   f2b: "Business days, once we have your materials",
   f3a: "3 formats",
